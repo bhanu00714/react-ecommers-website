@@ -1,0 +1,32 @@
+import { BrowserRouter, Routes, Route} from "react-router-dom";
+import Home from "./Home";
+import Veg from "./Veg";
+import Nonveg from "./Nonveg";
+import Drinks from "./Drinks";
+import Cart from "./Cart";
+import Orders from "./Orders";
+import Navbar from "./Navbar";
+import About from "./About";
+function App(){
+   
+  return(
+    <>
+      <BrowserRouter>
+        <Navbar></Navbar>
+
+
+        <Routes>
+          <Route path="/drinks" element={<Drinks/>}/>
+          <Route path="/veg" element={<Veg/>}/>
+          <Route path="/home" element={<Home/>}/>
+          <Route path="/nonveg" element={<Nonveg/>}/>
+          <Route path='/cart' element={<Cart/>}/>
+          <Route path="/orders" element={<Orders></Orders>}></Route>
+          <Route path="/about" element={<About></About>}></Route>
+          
+        </Routes>
+      </BrowserRouter>
+    </>
+  )
+}
+export default App;

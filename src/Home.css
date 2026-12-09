@@ -1,0 +1,402 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.home-page {
+  font-family: Arial, sans-serif;
+  background: #fffaf5;
+  color: #222;
+}
+
+/* Navbar */
+
+.navbar {
+  width: 100%;
+  min-height: 75px;
+  padding: 15px 6%;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #e85d04;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #e85d04;
+}
+
+/* Hero Section */
+
+.hero {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  padding: 70px 8%;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600")
+    center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 650px;
+  color: white;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: #e85d04;
+  padding: 9px 17px;
+  border-radius: 25px;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.hero-content h1 {
+  font-size: 52px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+  color: #ffba08;
+}
+
+.hero-content p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #f1f1f1;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.explore-btn,
+.orders-btn {
+  padding: 14px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.explore-btn {
+  background: #e85d04;
+  color: white;
+}
+
+.explore-btn:hover {
+  background: #c94c00;
+  transform: translateY(-3px);
+}
+
+.orders-btn {
+  background: white;
+  color: #e85d04;
+}
+
+.orders-btn:hover {
+  background: #ffe8d6;
+  transform: translateY(-3px);
+}
+
+/* Common Section Heading */
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: 32px;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  color: #777;
+  font-size: 15px;
+}
+
+/* Categories */
+
+.categories-section {
+  padding: 70px 7%;
+}
+
+.categories-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.category-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.category-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.category-info {
+  padding: 22px;
+}
+
+.category-info h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.category-info p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.category-info a {
+  color: #e85d04;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.category-info a:hover {
+  color: #b83e00;
+}
+
+/* Popular Dishes */
+
+.popular-section {
+  padding: 65px 7%;
+  background: #fff1e6;
+}
+
+.popular-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.popular-card {
+  background: white;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.popular-card:hover {
+  transform: translateY(-7px);
+}
+
+.popular-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.popular-info {
+  padding: 17px;
+}
+
+.popular-info h3 {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.popular-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+}
+
+.popular-bottom span:first-child {
+  color: #e85d04;
+}
+
+/* Special Offer */
+
+.offer-section {
+  padding: 60px 8%;
+  text-align: center;
+  background: linear-gradient(120deg, #e85d04, #ff9e00);
+  color: white;
+}
+
+.offer-section h2 {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.offer-section p {
+  font-size: 16px;
+  margin-bottom: 25px;
+  line-height: 1.7;
+}
+
+.offer-section a {
+  display: inline-block;
+  background: white;
+  color: #e85d04;
+  padding: 13px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.offer-section a:hover {
+  background: #ffe8d6;
+  transform: translateY(-3px);
+}
+
+/* Footer */
+
+.footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 40px 20px 20px;
+}
+
+.footer h2 {
+  color: #ff9e00;
+  margin-bottom: 12px;
+}
+
+.footer p {
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #ff9e00;
+}
+
+.footer .copyright {
+  border-top: 1px solid #444;
+  padding-top: 20px;
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+/* Responsive Design */
+
+/* Tablets */
+@media (max-width: 1000px) {
+  .popular-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-content h1 {
+    font-size: 42px;
+  }
+}
+
+/* Small Tablets */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .categories-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    min-height: 450px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+  .categories-container,
+  .popular-container {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 55px 6%;
+    min-height: 420px;
+  }
+
+  .hero-content h1 {
+    font-size: 34px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 26px;
+  }
+
+  .categories-section,
+  .popular-section {
+    padding: 45px 6%;
+  }
+
+  .offer-section h2 {
+    font-size: 28px;
+  }
+}
