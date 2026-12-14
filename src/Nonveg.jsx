@@ -1,6 +1,7 @@
 import { useDispatch } from "react-redux";
 import "./NonVeg.css";
 import { addToCart } from "./CartSlice";
+import { toast, ToastContainer } from "react-toastify";
 
 function NonVeg() {
   let dispatch = useDispatch();
@@ -169,16 +170,10 @@ function NonVeg() {
 
   return (
     <div className="nonveg-page">
-
-      {/* Heading */}
-      <div className="nonveg-heading">
-        <h1>🍗 Non-Vegetarian Menu</h1>
-        <p>Explore delicious chicken, mutton, fish and seafood dishes!</p>
-      </div>
-
+      <ToastContainer position="top-right" autoClose={5000}></ToastContainer>
       {/* Food Cards */}
       <div className="nonveg-container">
-
+        
         {foods.map((food) => (
           <div className="nonveg-card" key={food.id}>
 
@@ -199,7 +194,8 @@ function NonVeg() {
               <div className="nonveg-bottom">
                 <h3>₹{food.price}</h3>
                 <button onClick={()=>{
-                  dispatch(addToCart(food))
+                  dispatch(addToCart(food));
+                  toast.success(`Product ${food.name} is added to cart successfully`)
                 }}>Add to Cart</button>
               </div>
             </div>

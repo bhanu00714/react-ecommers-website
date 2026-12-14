@@ -1,6 +1,7 @@
 import { useDispatch } from "react-redux";
 import "./Drinks.css";
 import { addToCart } from "./CartSlice";
+import { ToastContainer } from "react-toastify";
 
 function Drinks() {
   let dispatch = useDispatch();
@@ -169,13 +170,7 @@ function Drinks() {
 
   return (
     <div className="drinks-page">
-
-      {/* Drinks Heading */}
-      <div className="drinks-heading">
-        <h1>🥤 Refreshing Drinks</h1>
-        <p>Fresh juices, creamy shakes and refreshing beverages!</p>
-      </div>
-
+      <ToastContainer></ToastContainer>
       {/* Drink Cards */}
       <div className="drinks-container">
 
