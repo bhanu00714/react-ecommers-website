@@ -7,6 +7,7 @@ import Cart from "./Cart";
 import Orders from "./Orders";
 import Navbar from "./Navbar";
 import About from "./About";
+import Signin from "./Signin";
 function App(){
    
   return(
@@ -23,6 +24,7 @@ function App(){
           <Route path='/cart' element={<Cart/>}/>
           <Route path="/orders" element={<Orders></Orders>}></Route>
           <Route path="/about" element={<About></About>}></Route>
+          <Route path='/signin' element={<Signin></Signin>}></Route>
           
         </Routes>
       </BrowserRouter>

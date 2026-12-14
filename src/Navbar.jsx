@@ -20,6 +20,7 @@ function Navbar() {
         <Link to="/orders">Orders</Link>
         <Link to='/cart'>Cart {cartItems.length}</Link>
         <Link to="/about">About us</Link>
+        <Link to="/signin">sign in</Link>
       </div>
 
     </nav>
