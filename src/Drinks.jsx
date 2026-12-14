@@ -1,7 +1,7 @@
 import { useDispatch } from "react-redux";
 import "./Drinks.css";
 import { addToCart } from "./CartSlice";
-import { ToastContainer } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 
 function Drinks() {
   let dispatch = useDispatch();
@@ -170,7 +170,7 @@ function Drinks() {
 
   return (
     <div className="drinks-page">
-      <ToastContainer></ToastContainer>
+      <ToastContainer position="top-right" autoClose={2000}></ToastContainer>
       {/* Drink Cards */}
       <div className="drinks-container">
 
@@ -194,7 +194,8 @@ function Drinks() {
               <div className="drink-bottom">
                 <h3>₹{drink.price}</h3>
                 <button onClick={()=>{
-                  dispatch(addToCart(drink))
+                  dispatch(addToCart(drink));
+                  toast.success(`Drink ${drink.name} added to cart successfully`)
                 }}
                 >Add to Cart</button>
               </div>

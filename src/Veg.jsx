@@ -170,7 +170,7 @@ function Veg() {
 
   return (
     <>
-    <ToastContainer position="top-right" autoClose={5000}/>
+    <ToastContainer position="top-right" autoClose={2000}/>
     <div className="veg-page">
 
       {/* Food Cards */}

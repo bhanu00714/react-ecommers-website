@@ -28,7 +28,7 @@ function Cart() {
 
   return (
     <div className="cart-page">
-      <ToastContainer position="top-right" autoClose={5000}></ToastContainer>
+      <ToastContainer position="top-right" autoClose={2000}></ToastContainer>
       {/* Cart Heading */}
       <div className="cart-heading">
         <h1>🛒 My Shopping Cart</h1>
@@ -44,7 +44,7 @@ function Cart() {
 
           cartItems.map((item) => (
 
-            <div className="cart-card" key={item.id}>
+            <div className="cart-card" key={item.name}>
 
               <img
                 src={item.image}
