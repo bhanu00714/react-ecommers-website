@@ -129,6 +129,7 @@ import {
   incrementCart,
   removeFromCart
 } from "./CartSlice";
+import { addOrders } from "./OrderSlice";
 
 function Cart() {
 
@@ -153,12 +154,6 @@ function Cart() {
     <div className="cart-page">
 
       <ToastContainer position="top-right" autoClose={2000} />
-
-      {/* Heading */}
-      <div className="cart-heading">
-        <h1>🛒 My Shopping Cart</h1>
-        <p>Your favourite food is just a step away!</p>
-      </div>
 
       {/* Main Cart Layout */}
       <div className="cart-layout">
@@ -306,6 +301,8 @@ function Cart() {
             disabled={cartItems.length === 0}
             onClick={() => {
               toast.success("Proceeding to Checkout!");
+              dispatch(addOrders(cartItems));
+              dispatch(clearCart())
             }}
           >
             Proceed to Checkout →
