@@ -130,6 +130,7 @@ import {
   removeFromCart
 } from "./CartSlice";
 import { addOrders } from "./OrderSlice";
+import {QRCode} from "react-qr-code";
 
 function Cart() {
 
@@ -265,6 +266,9 @@ function Cart() {
               <span>Subtotal</span>
               <span>₹{totalPrice}</span>
             </div>
+            <h4>Scan UPI QR to Pay ₹{totalPrice.toFixed(2)}</h4>
+		<QRCode value={`upi://pay?pa=arunaambati75-8@oksbi&pn=BhanuStore&am=${totalPrice.toFixed(2)}&cu=INR`} />
+		<p>UPI ID: merchant@upi</p>
 
             <div className="summary-row">
               <span>Delivery Charges</span>

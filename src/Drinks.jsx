@@ -9,7 +9,7 @@ function Drinks() {
     {
       id: 1,
       name: "Mango Juice",
-      price: 80,
+      price: 1,
       rating: 4.8,
       description: "Fresh and sweet mango juice made with ripe mangoes.",
       image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500"
