@@ -170,7 +170,7 @@ function Drinks() {
 
   return (
     <div className="drinks-page">
-      <ToastContainer position="top-right" autoClose={2000}></ToastContainer>
+      <ToastContainer position="bottom-right" autoClose={2000}></ToastContainer>
       {/* Drink Cards */}
       <div className="drinks-container">
 

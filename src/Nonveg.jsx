@@ -170,7 +170,7 @@ function NonVeg() {
 
   return (
     <div className="nonveg-page">
-      <ToastContainer position="top-right" autoClose={2000}></ToastContainer>
+      <ToastContainer position="bottom-right" autoClose={2000}></ToastContainer>
       {/* Food Cards */}
       <div className="nonveg-container">
         
