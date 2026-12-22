@@ -4,7 +4,7 @@ import './index.css'
 import App from './App.jsx'
 import { Provider } from 'react-redux'
 import store from './store.js'
-
+//creating root and configuring app component
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store = {store}>

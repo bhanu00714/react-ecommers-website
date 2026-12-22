@@ -1,8 +1,11 @@
 import "./Home.css";
 
 function Home() {
+  //parsed loggin user info from local storage to js
   let user = JSON.parse(localStorage.getItem("loggedInUser"));
+  //parsed all users info from local storage to js
   let allUsers = JSON.parse(localStorage.getItem("users")) || [];
+  //found the user who are logged in the one user to get only their details
   let currUser = user
     ? allUsers.find((u) => u.email === user.email)
     : null;
@@ -62,6 +65,7 @@ function Home() {
       <section className="hero">
         <div className="hero-content">
           <span className="hero-tag">Delicious Food, Delivered Fast</span>
+          {/* used the current user data */}
           {user? <h2>Welcome {currUser.name}</h2>: <span></span>}
           
           <h1>

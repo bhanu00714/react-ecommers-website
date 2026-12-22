@@ -13,10 +13,12 @@ function App(){
    
   return(
     <>
+     {/* the browser router to implement single page application  */}
       <BrowserRouter>
+        {/* maintaining all links in navbar component */}
         <Navbar></Navbar>
 
-
+        {/* maintaining all routes */}
         <Routes>
           <Route path="/drinks" element={<Drinks/>}/>
           <Route path="/veg" element={<Veg/>}/>

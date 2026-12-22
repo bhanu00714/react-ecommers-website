@@ -3,11 +3,13 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
 function Login() {
+  //useForm hook to implement react forms it has 2 variables register, handleSubmit and reset
   let { register, handleSubmit, reset } = useForm();
-
+// useNavigate hook to navigate from component to component
   let navigate = useNavigate();
 
   let loginLogics = (loginData) => {
+    //parsing all registered users to js
     const registeredUsers = JSON.parse(localStorage.getItem("users")) || [];
 
     // Check the login data present in registered users or not
@@ -17,6 +19,7 @@ function Login() {
     );
 
     if (validUser) {
+      //js -> json (JSON.stringify(variable))
       localStorage.setItem("loggedInUser", JSON.stringify(validUser));
       navigate("/");
 

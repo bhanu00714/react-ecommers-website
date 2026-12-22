@@ -4,11 +4,15 @@ import "./Navbar.css";
 import { useSelector } from "react-redux";
 
 function Navbar() {
+  //parsing logged in user details from local storage
   let user = JSON.parse(localStorage.getItem("loggedInUser"));
+  //parsing all users details from local storage
   let allUsers = JSON.parse(localStorage.getItem("users")) || [];
+  //finding the logged in user details
   let currUser = user
     ? allUsers.find((u) => u.email === user.email)
     : null;
+    //logout logic
   let logoutLogics = () =>{
      // Remove logged in user
     localStorage.removeItem("loggedInUser");
@@ -16,7 +20,7 @@ function Navbar() {
     // Refresh page
     window.location.reload();
   }
-
+ // loading cart details from global state
   let cartItems = useSelector(globalState => globalState.cart)
   return (
     <nav className="navbar">

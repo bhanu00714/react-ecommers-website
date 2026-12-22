@@ -1,6 +1,5 @@
-// 
 import { createSlice } from "@reduxjs/toolkit";
-
+//creating slice for cart 1 name 1 initial state and multiple reducers
 let cartSlice = createSlice({
     name: "cart",
 

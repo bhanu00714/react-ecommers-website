@@ -4,7 +4,9 @@ import { addToCart } from "./CartSlice";
 import { toast, ToastContainer } from "react-toastify";
 
 function Drinks() {
+  //loading useDispatch to sent items to global state
   let dispatch = useDispatch();
+  //writing all items
   const drinks = [
     {
       id: 1,
@@ -170,10 +172,12 @@ function Drinks() {
 
   return (
     <div className="drinks-page">
+
+      {/* toastcontainer tag to implement toast messages */}
       <ToastContainer position="bottom-right" autoClose={2000}></ToastContainer>
       {/* Drink Cards */}
       <div className="drinks-container">
-
+        {/* mapping drinks to display on screen */}
         {drinks.map((drink) => (
           <div className="drink-card" key={drink.id}>
 
@@ -190,7 +194,7 @@ function Drinks() {
               </div>
 
               <p>{drink.description}</p>
-
+              {/* performing toast.success and dispatching current item data to global state */}
               <div className="drink-bottom">
                 <h3>₹{drink.price}</h3>
                 <button onClick={()=>{

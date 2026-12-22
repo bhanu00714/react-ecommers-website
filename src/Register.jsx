@@ -4,8 +4,9 @@ import "./Register.css";
 import { useNavigate } from "react-router-dom";
 
 function Register() {
-
+  //useForm hook to implement react forms it has 2 variables register, handleSubmit and reset
   const { register, handleSubmit, reset } = useForm();
+  // useNavigate hook to navigate from component to component
   const navigate = useNavigate();
 
   let registerLogics = (userdata) => {

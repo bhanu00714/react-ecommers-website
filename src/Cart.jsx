@@ -1,123 +1,3 @@
-// import { useDispatch, useSelector } from "react-redux";
-// import "./Cart.css";
-// import { ToastContainer, toast } from "react-toastify";
-// import {
-//   clearCart,
-//   decrementCart,
-//   incrementCart,
-//   removeFromCart
-// } from "./CartSlice";
-
-// function Cart() {
-
-//   let cartItems = useSelector(globalState => globalState.cart);
-//   let dispatch = useDispatch();
-
-//   return (
-//     <div className="cart-page">
-
-//       {/* Toast Notifications */}
-//       <ToastContainer position="top-right" autoClose={2000} />
-
-//       {/* Cart Heading */}
-//       <div className="cart-heading">
-//         <h1>🛒 My Shopping Cart</h1>
-//         <p>Your favourite food is just a step away!</p>
-//       </div>
-
-//       {/* Cart Items */}
-//       <div className="cart-container">
-
-//         {cartItems.length === 0 ? (
-
-//           <h2>Your cart is empty!</h2>
-
-//         ) : (
-
-//           cartItems.map((item) => (
-
-//             <div className="cart-card" key={item.id}>
-
-//               {/* Food Image */}
-//               <img
-//                 src={item.image}
-//                 alt={item.name}
-//                 className="cart-image"
-//               />
-
-//               {/* Food Details */}
-//               <div className="cart-details">
-
-//                 <h2>{item.name}</h2>
-
-//                 <p>Price: ₹{item.price}</p>
-
-//                 <p>Quantity: {item.quantity}</p>
-
-//                 <p>
-//                   Total: ₹{item.price * item.quantity}
-//                 </p>
-
-//               </div>
-
-//               {/* Increment Button */}
-//               <button
-//                 onClick={() => {
-//                   dispatch(incrementCart(item));
-//                   toast.success(`Product ${item.name} added`);
-//                 }}
-//               >
-//                 +
-//               </button>
-
-//               {/* Decrement Button */}
-//               <button
-//                 onClick={() => {
-//                   dispatch(decrementCart(item));
-//                   toast.info(`Quantity decreased for ${item.name}`);
-//                 }}
-//               >
-//                 -
-//               </button>
-
-//               {/* Remove Button */}
-//               <button
-//                 onClick={() => {
-//                   dispatch(removeFromCart(item));
-//                   toast.error(`${item.name} removed from cart`);
-//                 }}
-//               >
-//                 Remove
-//               </button>
-
-//             </div>
-
-//           ))
-
-//         )}
-
-//       </div>
-
-//       {/* Clear Cart Button */}
-//       {cartItems.length > 0 && (
-
-//         <button
-//           className="clear-cart-btn"
-//           onClick={() => {
-//             dispatch(clearCart());
-//             toast.error("Cart Cleared");
-//           }}
-//         >
-//           Clear Cart
-//         </button>
-
-//       )}
-
-//     </div>
-//   );
-// }
-
-// export default Cart;
 import { useDispatch, useSelector } from "react-redux";
 import "./Cart.css";
 
@@ -133,8 +13,9 @@ import { addOrders } from "./OrderSlice";
 import {QRCode} from "react-qr-code";
 
 function Cart() {
-
+  //useSelector to get cart elements from globalstate that is from store.js
   let cartItems = useSelector(globalState => globalState.cart);
+  //useDispatch to sent data from the component to store.js
   let dispatch = useDispatch();
 
   // Total number of different products
@@ -199,7 +80,7 @@ function Cart() {
 
                   {/* Quantity Controls */}
                   <div className="quantity-controls">
-
+                    {/* here we used dispatch means we are sending data of current element to store.js */}
                     <button
                       className="decrement-btn"
                       onClick={() => {
@@ -267,6 +148,7 @@ function Cart() {
               <span>₹{totalPrice}</span>
             </div>
             <h4>Scan UPI QR to Pay ₹{totalPrice.toFixed(2)}</h4>
+            {/* QRCode tag to add qr code this is a working qr code  */}
 		<QRCode value={`upi://pay?pa=arunaambati75-8@oksbi&pn=BhanuStore&am=${totalPrice.toFixed(2)}&cu=INR`} />
 		<p>UPI ID: merchant@upi</p>
 
