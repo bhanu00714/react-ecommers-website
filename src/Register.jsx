@@ -1,10 +1,12 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import "./Register.css";
+import { useNavigate } from "react-router-dom";
 
 function Register() {
 
   const { register, handleSubmit, reset } = useForm();
+  const navigate = useNavigate();
 
   let registerLogics = (userdata) => {
 
@@ -18,6 +20,7 @@ function Register() {
     localStorage.setItem("users", JSON.stringify(users));
 
     alert("Registration successful!");
+    navigate("/login");
     reset();
   };
 
