@@ -1,6 +1,11 @@
 import "./Home.css";
 
 function Home() {
+  let user = JSON.parse(localStorage.getItem("loggedInUser"));
+  let allUsers = JSON.parse(localStorage.getItem("users")) || [];
+  let currUser = user
+    ? allUsers.find((u) => u.email === user.email)
+    : null;
   const categories = [
     {
       name: "Vegetarian",
@@ -57,7 +62,7 @@ function Home() {
       <section className="hero">
         <div className="hero-content">
           <span className="hero-tag">Delicious Food, Delivered Fast</span>
-
+          <h2>Welcome {currUser.name}</h2>
           <h1>
             Enjoy Your <span>Favourite Food</span>
           </h1>

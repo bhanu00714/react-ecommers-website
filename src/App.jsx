@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route} from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link} from "react-router-dom";
 import Home from "./Home";
 import Veg from "./Veg";
 import Nonveg from "./Nonveg";
@@ -8,6 +8,7 @@ import Orders from "./Orders";
 import Navbar from "./Navbar";
 import About from "./About";
 import Register from "./Register";
+import Login from "./Login";
 function App(){
    
   return(
@@ -25,7 +26,7 @@ function App(){
           <Route path="/orders" element={<Orders></Orders>}></Route>
           <Route path="/about" element={<About></About>}></Route>
           <Route path="/register" element={<Register></Register>}></Route>
-          
+          <Route path="/login" element={<Login></Login>}></Route>
         </Routes>
       </BrowserRouter>
     </>

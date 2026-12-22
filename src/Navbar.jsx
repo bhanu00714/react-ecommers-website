@@ -2,9 +2,21 @@
 import { Link } from "react-router-dom";
 import "./Navbar.css";
 import { useSelector } from "react-redux";
-import { FaHorse, FaHorseHead } from "react-icons/fa6";
 
 function Navbar() {
+  let user = JSON.parse(localStorage.getItem("loggedInUser"));
+  let allUsers = JSON.parse(localStorage.getItem("users")) || [];
+  let currUser = user
+    ? allUsers.find((u) => u.email === user.email)
+    : null;
+  let logoutLogics = () =>{
+     // Remove logged in user
+    localStorage.removeItem("loggedInUser");
+
+    // Refresh page
+    window.location.reload();
+  }
+
   let cartItems = useSelector(globalState => globalState.cart)
   return (
     <nav className="navbar">
@@ -21,7 +33,17 @@ function Navbar() {
         <Link to="/orders">Orders</Link>
         <Link to='/cart'>Cart {cartItems.length}</Link>
         <Link to="/about">About us</Link>
-        <Link to="/register">Register</Link>
+        {user ? (
+              <>
+                <span>Welcome {currUser.name}</span>
+		           <button onClick={logoutLogics}>Logout</button>
+               </>
+            ): (
+             <>
+               <Link to="/register">Register</Link>
+              <Link to="/login">Login</Link>
+             </>
+            )}
       </div>
 
     </nav>
