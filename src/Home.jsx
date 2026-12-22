@@ -62,7 +62,8 @@ function Home() {
       <section className="hero">
         <div className="hero-content">
           <span className="hero-tag">Delicious Food, Delivered Fast</span>
-          <h2>Welcome {currUser.name}</h2>
+          {user? <h2>Welcome {currUser.name}</h2>: <span></span>}
+          
           <h1>
             Enjoy Your <span>Favourite Food</span>
           </h1>
