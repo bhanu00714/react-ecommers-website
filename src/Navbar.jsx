@@ -1,9 +1,10 @@
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 import { useSelector } from "react-redux";
 
 function Navbar() {
+  const navigate = useNavigate();
   //parsing logged in user details from local storage
   let user = JSON.parse(localStorage.getItem("loggedInUser"));
   //parsing all users details from local storage
@@ -16,7 +17,7 @@ function Navbar() {
   let logoutLogics = () =>{
      // Remove logged in user
     localStorage.removeItem("loggedInUser");
-
+    navigate('/')
     // Refresh page
     window.location.reload();
   }
