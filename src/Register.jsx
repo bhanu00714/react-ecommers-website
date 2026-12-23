@@ -1,7 +1,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import "./Register.css";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Register() {
   //useForm hook to implement react forms it has 2 variables register, handleSubmit and reset
@@ -74,7 +74,7 @@ function Register() {
           <button type="submit" className="register-btn">
             Register
           </button>
-
+          <label>Already registered? <Link to="/login">Login</Link></label>
         </form>
 
       </div>
